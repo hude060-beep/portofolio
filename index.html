@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio Saya</title>
+  <style>
+    /* ===== Dasar ===== */
+    body {
+      margin: 0;
+      background: #03050d;
+      color: #f2f5ff;
+      font-family: system-ui, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin: 0 0 10px;
+      background: linear-gradient(90deg, #2f6bff, #5bc0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h2 {
+      font-size: 36px;
+      text-align: center;
+      margin: 0 0 28px;
+    }
+
+    p {
+      color: #8a94b2;
+      line-height: 1.7;
+    }
+
+    a {
+      display: inline-block;
+      width: fit-content;
+      padding: 12px 22px;
+      background: #2f6bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 100px 6vw 40px;
+    }
+
+    /* ===== Navbar ===== */
+    nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(15, 20, 40, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 50;
+    }
+
+    nav a {
+      background: none;
+      color: #8a94b2;
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 999px;
+    }
+
+    nav a:hover,
+    nav a.on {
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+    }
+
+    /* ===== Hero + kartu ID ===== */
+    #home {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 30px;
+      align-items: center;
+      padding: 0 6vw;
+    }
+
+    .lan {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: sway 4.5s ease-in-out infinite alternate;
+    }
+
+    .lan i {
+      width: 3px;
+      height: 120px;
+      background: #556;
+    }
+
+    .id {
+      width: 200px;
+      padding: 12px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, #1b2a5c, #0a1030);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .foto {
+      height: 190px;
+      border-radius: 10px;
+      background: linear-gradient(160deg, #2f6bff, #0b1b52);
+      display: grid;
+      place-items: center;
+      font-size: 64px;
+      font-weight: 800;
+    }
+
+    .id b {
+      display: block;
+      margin-top: 10px;
+      font-size: 13px;
+      letter-spacing: 3px;
+    }
+
+    @keyframes sway {
+      from { transform: rotate(-7deg); }
+      to   { transform: rotate(7deg); }
+    }
+
+    /* ===== About ===== */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .pic {
+      aspect-ratio: 1;
+      width: 100%;
+      max-width: 260px;
+      margin: auto;
+      border-radius: 24px;
+      background: linear-gradient(150deg, #2f6bff, #0a1030);
+      display: grid;
+      place-items: center;
+      font-size: 90px;
+      font-weight: 800;
+    }
+
+    /* ===== Portfolio ===== */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .tab {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #8a94b2;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .tab.on {
+      background: #2f6bff;
+      color: white;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #2f6bff;
+    }
+
+    .th {
+      height: 120px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      background: linear-gradient(135deg, #1e3a8a, #0ea5e9);
+    }
+
+    .card h4 {
+      margin: 0 0 6px;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      font-size: 13px;
+    }
+
+    .tech {
+      text-align: center;
+      padding: 28px 10px;
+      font-weight: 700;
+    }
+
+    /* ===== Loading + bintang ===== */
+    #stars {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+    }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #03050d;
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s, visibility 0.6s;
+    }
+
+    #loader b {
+      font-size: 80px;
+    }
+
+    .track {
+      width: 210px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 18px 0 14px;
+    }
+
+    #bar {
+      height: 100%;
+      width: 0;
+      background: #2f6bff;
+    }
+
+    #loader small {
+      color: #8a94b2;
+      font-size: 12px;
+    }
+
+    .ready #loader {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* ===== Kontak ===== */
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: white;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+    }
+
+    .kirim {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #2f6bff;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    #ok {
+      color: #4ade80;
+      min-height: 20px;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .kontak {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 30px;
+    }
+
+    .soc {
+      display: block;
+      width: auto;
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    /* ===== Stats + riwayat ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 50px 0 30px;
+}
+
+.stat {
+  padding: 20px 10px;
+  text-align: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat b {
+  display: block;
+  font-size: 34px;
+  color: #5bc0ff;
+}
+
+.stat span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #8a94b2;
+}
+
+.riwayat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.rw h3 {
+  margin: 0 0 14px;
+}
+
+.item {
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid #2f6bff;
+}
+
+.item b {
+  display: block;
+}
+
+.item small {
+  color: #5bc0ff;
+}
+
+.item p {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+    /* ===== Hero tambahan ===== */
+.ketik {
+  height: 28px;
+  margin-bottom: 14px;
+  color: #5bc0ff;
+  font-weight: 600;
+}
+
+.kursor {
+  display: inline-block;
+  width: 2px;
+  height: 18px;
+  margin-left: 3px;
+  vertical-align: middle;
+  background: #5bc0ff;
+  animation: kedip 0.8s steps(1) infinite;
+}
+
+@keyframes kedip {
+  50% { opacity: 0; }
+}
+
+.tombol {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.find {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.find small {
+  color: #8a94b2;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+.ico {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+    .tabs {
+  flex-wrap: wrap;
+}
+
+.tech img {
+  width: 48px;
+  height: 48px;
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.tech img[alt="GitHub"] {
+  filter: invert(1);
+}
+/* ===== Popup detail ===== */
+#modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(3, 5, 13, 0.8);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+
+#modal.buka {
+  opacity: 1;
+  visibility: visible;
+}
+
+.kotak {
+  width: 100%;
+  max-width: 520px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #0a1030;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kotak h2 {
+  text-align: left;
+  margin: 18px 0 10px;
+}
+
+.tutup {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #8a94b2;
+}
+
+#mt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#mt span {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: rgba(47, 107, 255, 0.2);
+  border: 1px solid rgba(47, 107, 255, 0.4);
+      }
+    /* ===== Komentar + footer ===== */
+.komen {
+  margin-top: 40px;
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.komen h3 {
+  margin: 0 0 14px;
+}
+
+#klist {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.kmt {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.kmt b {
+  font-size: 14px;
+}
+
+.kmt p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #c3cadd;
+  word-break: break-word;
+}
+
+footer {
+  padding: 40px 6vw 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fgrid {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+footer small {
+  display: block;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  color: #8a94b2;
+}
+
+footer .fgrid a {
+  display: block;
+  padding: 4px 0;
+  background: none;
+  color: #8a94b2;
+  font-weight: 400;
+}
+
+footer .fgrid a:hover {
+  color: white;
+}
+
+.copy {
+  margin: 30px 0 0;
+  font-size: 12px;
+}
+/* ===== Kartu ID 3D ===== */
+.lan3d {
+  display: none;
+  width: 100%;
+  height: 440px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.lan3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+      }
+    html, body {
+  overflow-x: hidden;
+}
+
+#home > * {
+  min-width: 0;
+}
+    /* ===== Layar kecil (HP) - taruh paling bawah ===== */
+    @media (max-width: 760px){
+      #home {
+        grid-template-columns: 1fr;
+        padding-top: 100px;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .kontak {
+        grid-template-columns: 1fr;
+      }
+
+      nav a {
+        padding: 8px 10px;
+      .riwayat {
+  grid-template-columns: 1fr;
+}
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <div id="loader">
+    <b><span id="pct">0</span>%</b>
+    <div class="track"><div id="bar"></div></div>
+    <small>Memuat assets...</small>
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="home">
+    <div>
+  <h1>Welcome to My Portfolio</h1>
+  <div class="ketik"><span id="ketik"></span><i class="kursor"></i></div>
+  <p>Web Developer pemula yang suka bikin hal keren.</p>
+
+  <div class="tombol">
+    <a href="#portfolio">Lihat Projek</a>
+    <a class="ghost" href="#contact">Hubungi Saya</a>
+  </div>
+
+  <div class="find">
+    <small>FIND ME</small>
+    <a class="ico" href="#">IG</a>
+    <a class="ico" href="#">TT</a>
+    <a class="ico" href="#">GH</a>
+  </div>
+    </div>
+
+    <div class="lan">
+      <i></i>
+      <div class="id">
+        <div class="foto">N</div>
+        <b>PORTFOLIO</b>
+      </div>
+    </div>
+    <div class="lan3d" id="lan3d"></div>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about">
+      <div class="pic">N</div>
+      <div>
+        <h1>Hi, I'm Nurul Huda</h1>
+        <p>Saya Junior Developer yang suka belajar web modern, dari HTML, CSS, sampai JavaScript.</p>
+        <a href="#contact">Hubungi Saya</a>
+      </div>
+    </div>
+    <div class="stats">
+  <div class="stat"><b data-to="3">0</b><span>PROJECTS</span></div>
+  <div class="stat"><b data-to="2">0</b><span>CERTIFICATES</span></div>
+  <div class="stat"><b data-to="1">0</b><span>ACHIEVEMENTS</span></div>
+</div>
+
+<div class="riwayat">
+  <div class="rw">
+    <h3>Education</h3>
+    <div class="item">
+      <b>SMK Mambaul Ulum</b>
+      <p>Sekolah Menengah Kejuruan.</p>
+      <small>2020 - 2022</small>
+    </div>
+    <div class="item">
+      <b>SMPN 1 Kotaanyar</b>
+      <p>Sekolah Menengah Pertama</p>
+      <small>2017 - 2019</small>
+    </div>
+  </div>
+  <div class="rw">
+    <h3>Experience</h3>
+    <div class="item">
+      <b>Alfamidi</b>
+      <small>MD Fresh Food</small>
+      <p>Belajar Web Development ( OTODIDAK )</p>
+    </div>
+  </div>
+</div>
+  </section>
+
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="kontak">
+      <form id="form">
+        <input placeholder="Nama" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Pesan" required></textarea>
+        <button class="kirim">Kirim Pesan</button>
+        <p id="ok"></p>
+      </form>
+      <div>
+        <p><b>FIND ME</b></p>
+        <a class="soc" href="#">Instagram</a>
+        <a class="soc" href="#">TikTok</a>
+        <a class="soc" href="#">GitHub</a>
+      </div>
+    </div>
+    <div class="komen">
+  <h3>Komentar</h3>
+  <form id="fkom">
+    <input id="knama" placeholder="Nama kamu" maxlength="30" required>
+    <textarea id="kisi" placeholder="Tulis komentar..." maxlength="200" required></textarea>
+    <button class="kirim">Kirim Komentar</button>
+  </form>
+  <div id="klist"></div>
+    </div>
+  </section>
+  <footer>
+  <div class="fgrid">
+    <div>
+      <b>Nurul.dev</b>
+      <p>Membangun web modern, selangkah demi selangkah.</p>
+    </div>
+    <div>
+      <small>NAVIGASI</small>
+      <a href="#home">Beranda</a>
+      <a href="#about">Tentang Saya</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Kontak</a>
+    </div>
+  </div>
+  <p class="copy">© 2026 Nurul Huda. All rights reserved.</p>
+  </footer>
+      <div id="modal">
+  <div class="kotak">
+    <button class="tutup">← Kembali</button>
+    <h2 id="mj"></h2>
+    <p id="md"></p>
+    <h4 id="mh">Technologies Used</h4>
+    <div id="mt"></div>
+  </div>
+      </div>
+  <script>
+    // ---- Loading persentase ----
+    let p = 0;
+    const timer = setInterval(() => {
+      p = Math.min(100, p + Math.random() * 9 + 3);
+      document.getElementById('pct').textContent = Math.floor(p);
+      document.getElementById('bar').style.width = p + '%';
+
+      if (p >= 100) {
+        clearInterval(timer);
+        setTimeout(() => document.body.classList.add('ready'), 300);
+      }
+    }, 120);
+
+    // ---- Bintang bergerak ----
+    const c = document.getElementById('stars');
+    const ctx = c.getContext('2d');
+    let W, H, stars = [];
+
+    function setup() {
+      W = c.width = innerWidth;
+      H = c.height = innerHeight;
+      stars = Array.from({ length: 120 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.4 + 0.2,
+        v: Math.random() * 0.25 + 0.05
+      }));
+    }
+    addEventListener('resize', setup);
+    setup();
+
+    function gerak() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#cfe0ff';
+      for (const s of stars) {
+        s.y += s.v;
+        if (s.y > H) s.y = 0;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, 7);
+        ctx.fill();
+      }
+      requestAnimationFrame(gerak);
+    }
+    gerak();
+
+    // ---- Tab Portfolio ----
+    const tabsEl = document.getElementById('tabs');
+    const gridEl = document.getElementById('grid');
+
+    const data = {
+  'Projects': [
+  ['Cyber App', 'Dashboard untuk memantau data keamanan.', ['HTML', 'CSS', 'JavaScript']],
+  ['Bot Artikel', 'Pembuat artikel otomatis pakai AI.', ['Python', 'HTML', 'CSS']],
+  ['Data Siswa', 'Aplikasi data siswa berbasis web.', ['HTML', 'CSS', 'JavaScript']]
+],
+  'Certificates': [
+    ['Dasar Web', 'Sertifikat HTML, CSS, dan JavaScript.'],
+    ['Git dan GitHub', 'Sertifikat version control.']
+  ],
+  'Tech Stack': [
+    ['HTML', 'html5'],
+    ['CSS', 'css3'],
+    ['JavaScript', 'javascript'],
+    ['Python', 'python'],
+    ['React', 'react'],
+    ['Git', 'git'],
+    ['GitHub', 'github'],
+    ['PHP', 'php'],
+    ['MySQL', 'mysql']
+  ]
+};
+
+    let aktif = 'Projects';
+
+    function tampilkan() {
+  tabsEl.innerHTML = Object.keys(data).map(nama =>
+    `<button class="tab ${nama === aktif ? 'on' : ''}" data-nama="${nama}">${nama}</button>`
+  ).join('');
+
+  if (aktif === 'Tech Stack') {
+    gridEl.innerHTML = data[aktif].map(t =>
+      `<div class="card tech">
+         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${t[1]}/${t[1]}-original.svg" alt="${t[0]}">
+         <div>${t[0]}</div>
+       </div>`
+    ).join('');
+  } else {
+    gridEl.innerHTML = data[aktif].map((d, i) =>
+      `<div class="card">
+         <div class="th">${d[0]}</div>
+         <h4>${d[0]}</h4>
+         <p>${d[1]}</p>
+         <a href="#" class="det" data-i="${i}">Details</a>
+       </div>`
+    ).join('');
+  }
+    }
+
+    tabsEl.onclick = e => {
+      const nama = e.target.dataset.nama;
+      if (nama) {
+        aktif = nama;
+        tampilkan();
+      }
+    };
+
+    tampilkan();
+
+    // ---- Form kontak ----
+    document.getElementById('form').onsubmit = e => {
+      e.preventDefault();
+      document.getElementById('ok').textContent = 'Pesan terkirim! (demo)';
+      e.target.reset();
+    };
+
+    // ---- Menu ikut menyala saat scroll ----
+    const menu = document.querySelectorAll('nav a');
+
+    const pengamat = new IntersectionObserver(daftar => {
+      daftar.forEach(item => {
+        if (item.isIntersecting) {
+          menu.forEach(a =>
+            a.classList.toggle('on', a.getAttribute('href') === '#' + item.target.id)
+          );
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('section').forEach(s => pengamat.observe(s));
+    // ---- Efek ngetik di hero ----
+const kata = ['React', 'JavaScript', 'Three.js', 'Web Modern'];
+let k = 0, h = 0, hapus = false;
+
+function ketik() {
+  const el = document.getElementById('ketik');
+  const kt = kata[k];
+  h += hapus ? -1 : 1;
+  el.textContent = kt.slice(0, h);
+
+  let jeda = hapus ? 60 : 110;
+  if (!hapus && h === kt.length) {
+    hapus = true;
+    jeda = 1200;
+  } else if (hapus && h === 0) {
+    hapus = false;
+    k = (k + 1) % kata.length;
+    jeda = 300;
+  }
+  setTimeout(ketik, jeda);
+}
+ketik();
+    // ---- Angka statistik naik saat terlihat ----
+const angka = new IntersectionObserver(list => {
+  list.forEach(it => {
+    if (!it.isIntersecting) return;
+    const el = it.target;
+    const to = +el.dataset.to;
+    let n = 0;
+    const t = setInterval(() => {
+      n++;
+      el.textContent = n;
+      if (n >= to) clearInterval(t);
+    }, 400);
+    angka.unobserve(el);
+  });
+}, { threshold: 0.6 });
+
+document.querySelectorAll('.stat b').forEach(b => angka.observe(b));
+  // ---- Popup detail project ----
+const modal = document.getElementById('modal');
+
+gridEl.addEventListener('click', e => {
+  const b = e.target.closest('.det');
+  if (!b) return;
+  e.preventDefault();
+
+  const d = data[aktif][b.dataset.i];
+  const tek = d[2] || [];
+  document.getElementById('mj').textContent = d[0];
+  document.getElementById('md').textContent = d[1];
+  document.getElementById('mh').style.display = tek.length ? '' : 'none';
+  document.getElementById('mt').innerHTML = tek.map(x => `<span>${x}</span>`).join('');
+  modal.classList.add('buka');
+});
+
+modal.addEventListener('click', e => {
+  if (e.target === modal || e.target.closest('.tutup')) {
+    modal.classList.remove('buka');
+  }
+});
+    // ---- Komentar (tersimpan di browser) ----
+const klist = document.getElementById('klist');
+let komentar = [];
+try {
+  komentar = JSON.parse(localStorage.getItem('komentar') || '[]');
+} catch (err) {}
+
+function tampilKomentar() {
+  klist.innerHTML = '';
+  komentar.slice().reverse().forEach(k => {
+    const box = document.createElement('div');
+    box.className = 'kmt';
+    const n = document.createElement('b');
+    n.textContent = k.nama;
+    const t = document.createElement('p');
+    t.textContent = k.isi;
+    box.append(n, t);
+    klist.appendChild(box);
+  });
+}
+
+document.getElementById('fkom').onsubmit = e => {
+  e.preventDefault();
+  komentar.push({
+    nama: document.getElementById('knama').value.trim(),
+    isi: document.getElementById('kisi').value.trim()
+  });
+  try {
+    localStorage.setItem('komentar', JSON.stringify(komentar));
+  } catch (err) {}
+  e.target.reset();
+  tampilKomentar();
+};
+
+tampilKomentar();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  const box = document.getElementById('lan3d');
+  if (typeof THREE === 'undefined' || !box) return;
+
+  document.querySelector('.lan').style.display = 'none';
+  box.style.display = 'block';
+
+  // ---- Ukuran dunia ----
+  const W = 1.7, H = 2.65, L = 3, PY = 3.9, G = 22;
+
+  // ---- Renderer, scene, kamera ----
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  box.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.z = 10;
+  const halfH = Math.tan(20 * Math.PI / 180) * 10;
+  let halfW = halfH;
+
+  function ukur() {
+    const w = box.clientWidth, h = box.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    halfW = halfH * camera.aspect;
+  }
+  addEventListener('resize', ukur);
+  ukur();
+
+  // ---- Tekstur kartu (digambar pakai canvas) ----
+  function kotak(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  function tekstur(depan) {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 800;
+    const g = c.getContext('2d');
+
+    const bg = g.createLinearGradient(0, 0, 512, 800);
+    bg.addColorStop(0, '#1b2a5c');
+    bg.addColorStop(1, '#0a1030');
+    kotak(g, 0, 0, 512, 800, 40);
+    g.fillStyle = bg;
+    g.fill();
+    g.lineWidth = 6;
+    g.strokeStyle = 'rgba(255,255,255,0.25)';
+    g.stroke();
+
+    g.textAlign = 'center';
+    g.fillStyle = '#fff';
+
+    if (depan) {
+      const ft = g.createLinearGradient(0, 120, 512, 560);
+      ft.addColorStop(0, '#2f6bff');
+      ft.addColorStop(1, '#0b1b52');
+      kotak(g, 56, 120, 400, 430, 28);
+      g.fillStyle = ft;
+      g.fill();
+
+      g.fillStyle = '#fff';
+      g.font = '800 220px system-ui, sans-serif';
+      g.fillText('N', 256, 400);
+      g.font = '800 40px system-ui, sans-serif';
+      g.fillText('PORTFOLIO', 256, 625);
+      g.font = '500 30px system-ui, sans-serif';
+      g.fillStyle = '#8a94b2';
+      g.fillText('Nurul Huda', 256, 685);
+    } else {
+      g.font = '800 44px system-ui, sans-serif';
+      g.fillText('SCAN ME', 256, 160);
+      g.fillStyle = '#fff';
+      for (let i = 0; i < 9; i++) {
+        for (let j = 0; j < 9; j++) {
+          if ((i * 7 + j * 3 + i * j) % 3 !== 0) {
+            g.fillRect(96 + i * 36, 220 + j * 36, 30, 30);
+          }
+        }
+      }
+      g.font = '500 30px system-ui, sans-serif';
+      g.fillStyle = '#8a94b2';
+      g.fillText('NURUL.DEV', 256, 640);
+    }
+
+    // lubang tali
+    g.globalCompositeOperation = 'destination-out';
+    kotak(g, 206, 34, 100, 30, 15);
+    g.fill();
+
+    const t = new THREE.CanvasTexture(c);
+    t.anisotropy = 4;
+    return t;
+  }
+
+  // ---- Tali + kartu ----
+  const swing = new THREE.Group();
+  swing.position.set(0, PY, 0);
+  scene.add(swing);
+
+  const tali = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.3, L),
+    new THREE.MeshBasicMaterial({ color: 0x2f6bff, side: THREE.DoubleSide })
+  );
+  tali.position.y = -L / 2;
+  swing.add(tali);
+
+  const holder = new THREE.Group();
+  holder.position.y = -L;
+  swing.add(holder);
+
+  const klip = new THREE.Mesh(
+    new THREE.BoxGeometry(0.36, 0.28, 0.06),
+    new THREE.MeshBasicMaterial({ color: 0xb8c2d8 })
+  );
+  holder.add(klip);
+
+  function sisi(depan) {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(W, H),
+      new THREE.MeshBasicMaterial({ map: tekstur(depan), transparent: true })
+    );
+    m.position.set(0, -H / 2 - 0.1, depan ? 0.02 : -0.02);
+    if (!depan) m.rotation.y = Math.PI;
+    holder.add(m);
+  }
+  sisi(true);
+  sisi(false);
+
+  // ---- Fisika bandul + tarik pakai jari ----
+  let th = 0.5, om = 0, drag = false, target = 0;
+
+  function titik(ev) {
+    const r = renderer.domElement.getBoundingClientRect();
+    const x = (((ev.clientX - r.left) / r.width) * 2 - 1) * halfW;
+    const y = (-((ev.clientY - r.top) / r.height) * 2 + 1) * halfH;
+    return Math.max(-0.6, Math.min(0.6, Math.atan2(x, -(y - PY))));
+  }
+
+  const cv = renderer.domElement;
+  cv.addEventListener('pointerdown', e => {
+    drag = true;
+    target = titik(e);
+    cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (drag) target = titik(e);
+  });
+  ['pointerup', 'pointercancel'].forEach(n =>
+    cv.addEventListener(n, () => { drag = false; })
+  );
+
+  let tampak = true;
+  new IntersectionObserver(l => { tampak = l[0].isIntersecting; }).observe(box);
+
+  let last = performance.now();
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.033, Math.max(0.001, (now - last) / 1000));
+    last = now;
+    if (!tampak) return;
+
+    const t = now / 1000;
+    if (drag) {
+      const baru = th + (target - th) * Math.min(1, dt * 18);
+      om = Math.max(-8, Math.min(8, (baru - th) / dt));
+      th = baru;
+    } else {
+      const acc = -(G / L) * Math.sin(th) - 0.18 * om + 0.4 * Math.sin(t * 0.8);
+      om += acc * dt;
+      th += om * dt;
+    }
+
+    swing.rotation.z = th;
+    holder.rotation.y = Math.sin(t * 1.1) * 0.3 + om * 0.12;
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(loop);
+})();
+    </script>
+</body>
+</html>
