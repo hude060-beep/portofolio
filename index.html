@@ -655,11 +655,11 @@ footer .fgrid a:hover {
   </div>
 
   <div class="find">
-    <small>FIND ME</small>
-    <a class="ico" href="#">IG</a>
-    <a class="ico" href="#">TT</a>
-    <a class="ico" href="#">GH</a>
-  </div>
+  <small>FIND ME</small>
+  <a class="ico" href="https://instagram.com/hd.eng_" target="_blank" rel="noopener">IG</a>
+  <a class="ico" href="https://www.tiktok.com/@hd.eng_" target="_blank" rel="noopener">TT</a>
+  <a class="ico" href="https://github.com/hude060-beep" target="_blank" rel="noopener">GH</a>
+</div>
     </div>
 
     <div class="lan">
@@ -678,37 +678,28 @@ footer .fgrid a:hover {
       <div class="pic">N</div>
       <div>
         <h1>Hi, I'm Nurul Huda</h1>
-        <p>Saya Junior Developer yang suka belajar web modern, dari HTML, CSS, sampai JavaScript.</p>
+        <p>Saya lulusan SMK Teknik Mekanik Industri yang sedang belajar web development dari nol, mulai dari HTML, CSS, dan JavaScript. Portofolio ini adalah project pertama saya.</p>
         <a href="#contact">Hubungi Saya</a>
       </div>
     </div>
-    <div class="stats">
-  <div class="stat"><b data-to="3">0</b><span>PROJECTS</span></div>
-  <div class="stat"><b data-to="2">0</b><span>CERTIFICATES</span></div>
-  <div class="stat"><b data-to="1">0</b><span>ACHIEVEMENTS</span></div>
-</div>
+    <div class="stat"><b data-to="1">0</b><span>PROJECTS</span></div>
+<div class="stat"><b>0</b><span>CERTIFICATES</span></div>
+<div class="stat"><b>0</b><span>ACHIEVEMENTS</span></div>
 
 <div class="riwayat">
-  <div class="rw">
+  < class="rw">
     <h3>Education</h3>
     <div class="item">
       <b>SMK Mambaul Ulum</b>
-      <p>Sekolah Menengah Kejuruan.</p>
+      <p>Teknik Mekanik Industri.</p>
       <small>2020 - 2022</small>
     </div>
-    <div class="item">
-      <b>SMPN 1 Kotaanyar</b>
-      <p>Sekolah Menengah Pertama</p>
-      <small>2017 - 2019</small>
-    </div>
-  </div>
   <div class="rw">
-    <h3>Experience</h3>
     <div class="item">
-      <b>Alfamidi</b>
-      <small>MD Fresh Food</small>
-      <p>Belajar Web Development ( OTODIDAK )</p>
-    </div>
+  <b>Belajar Web Development</b>
+  <small>Otodidak</small>
+  <p>Membangun portofolio pertama dengan HTML, CSS, JavaScript, dan Three.js.</p>
+</div>
   </div>
 </div>
   </section>
@@ -731,9 +722,9 @@ footer .fgrid a:hover {
       </form>
       <div>
         <p><b>FIND ME</b></p>
-        <a class="soc" href="#">Instagram</a>
-        <a class="soc" href="#">TikTok</a>
-        <a class="soc" href="#">GitHub</a>
+        <a class="soc" href="https://instagram.com/hd.eng_" target="_blank" rel="noopener">Instagram</a>
+<a class="soc" href="https://www.tiktok.com/@hd.eng_" target="_blank" rel="noopener">TikTok</a>
+<a class="soc" href="https://github.com/hude060-beep" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="komen">
@@ -823,14 +814,10 @@ footer .fgrid a:hover {
 
     const data = {
   'Projects': [
-  ['Cyber App', 'Dashboard untuk memantau data keamanan.', ['HTML', 'CSS', 'JavaScript']],
-  ['Bot Artikel', 'Pembuat artikel otomatis pakai AI.', ['Python', 'HTML', 'CSS']],
-  ['Data Siswa', 'Aplikasi data siswa berbasis web.', ['HTML', 'CSS', 'JavaScript']]
+  ['Website Portofolio', 'Portofolio pribadi dengan loading, animasi bintang, dan kartu ID 3D.', ['HTML', 'CSS', 'JavaScript', 'Three.js']]
 ],
-  'Certificates': [
-    ['Dasar Web', 'Sertifikat HTML, CSS, dan JavaScript.'],
-    ['Git dan GitHub', 'Sertifikat version control.']
-  ],
+'Certificates': [],
+'Achievements': [],
   'Tech Stack': [
     ['HTML', 'html5'],
     ['CSS', 'css3'],
@@ -859,6 +846,10 @@ footer .fgrid a:hover {
        </div>`
     ).join('');
   } else {
+    if (!data[aktif].length) {
+  gridEl.innerHTML = '<p style="text-align:center;grid-column:1/-1">Belum ada, segera hadir.</p>';
+  return;
+}
     gridEl.innerHTML = data[aktif].map((d, i) =>
       `<div class="card">
          <div class="th">${d[0]}</div>
@@ -939,7 +930,7 @@ const angka = new IntersectionObserver(list => {
   });
 }, { threshold: 0.6 });
 
-document.querySelectorAll('.stat b').forEach(b => angka.observe(b));
+document.querySelectorAll('.stat b[data-to]')
   // ---- Popup detail project ----
 const modal = document.getElementById('modal');
 
