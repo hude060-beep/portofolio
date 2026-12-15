@@ -603,6 +603,15 @@ footer .fgrid a:hover {
 #home > * {
   min-width: 0;
 }
+.pic {
+  overflow: hidden;
+}
+
+.pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
     /* ===== Layar kecil (HP) - taruh paling bawah ===== */
     @media (max-width: 760px){
       #home {
@@ -675,7 +684,7 @@ footer .fgrid a:hover {
   <section id="about">
     <h2>About Me</h2>
     <div class="about">
-      <div class="pic">N</div>
+      <div class="pic"><img src="foto.jpg" alt="Foto Nurul Huda"></div>
       <div>
         <h1>Hi, I'm Nurul Huda</h1>
         <p>Saya lulusan SMK Teknik Mekanik Industri yang sedang belajar web development dari nol, mulai dari HTML, CSS, dan JavaScript. Portofolio ini adalah project pertama saya.</p>
@@ -686,19 +695,23 @@ footer .fgrid a:hover {
 <div class="stat"><b>0</b><span>CERTIFICATES</span></div>
 <div class="stat"><b>0</b><span>ACHIEVEMENTS</span></div>
 
+    
 <div class="riwayat">
+  <div class="rw">
     <h3>Education</h3>
     <div class="item">
       <b>SMK Mambaul Ulum</b>
-      <p>Teknik Mekanik Industri.</p>
       <small>2020 - 2022</small>
+      <p>Teknik Mekanik Industri.</p>
     </div>
+  </div>
   <div class="rw">
+    <h3>Experience</h3>
     <div class="item">
-  <b>Belajar Web Development</b>
-  <small>Otodidak</small>
-  <p>Membangun portofolio pertama dengan HTML, CSS, JavaScript, dan Three.js.</p>
-</div>
+      <b>Belajar Web Development</b>
+      <small>Otodidak</small>
+      <p>Membangun portofolio pertama dengan HTML, CSS, JavaScript, dan Three.js.</p>
+    </div>
   </div>
 </div>
   </section>
@@ -1089,6 +1102,21 @@ tampilKomentar();
     g.fill();
 
     const t = new THREE.CanvasTexture(c);
+    if (depan) {
+  const im = new Image();
+  im.onload = () => {
+    g.globalCompositeOperation = 'source-over';
+    g.save();
+    kotak(g, 56, 120, 400, 430, 28);
+    g.clip();
+    const r = Math.max(400 / im.width, 430 / im.height);
+    const w = im.width * r, h = im.height * r;
+    g.drawImage(im, 56 + (400 - w) / 2, 120 + (430 - h) / 2, w, h);
+    g.restore();
+    t.needsUpdate = true;
+  };
+  im.src = 'foto.jpg';
+}
     t.anisotropy = 4;
     return t;
   }
