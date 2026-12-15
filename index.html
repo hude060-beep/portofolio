@@ -612,6 +612,25 @@ footer .fgrid a:hover {
   height: 100%;
   object-fit: cover;
 }
+/* ===== Perapihan HP ===== */
+section {
+  min-height: 100svh;
+}
+
+#home {
+  min-height: 100svh;
+}
+
+.tg {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+@media (hover: none) {
+  .card:hover {
+    transform: none;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
     /* ===== Layar kecil (HP) - taruh paling bawah ===== */
     @media (max-width: 760px){
       #home {
@@ -625,6 +644,19 @@ footer .fgrid a:hover {
 
       .kontak {
         grid-template-columns: 1fr;
+      h1 { font-size: 34px; }
+h2 { font-size: 28px; margin-bottom: 22px; }
+section { padding: 90px 5vw 30px; }
+nav { max-width: 94vw; }
+nav a { font-size: 12px; }
+.lan3d { height: 400px; }
+.tombol a { flex: 1; text-align: center; }
+.tabs { gap: 4px; }
+.tab { padding: 8px 12px; font-size: 13px; }
+.stats { gap: 8px; }
+.stat { padding: 16px 6px; }
+.stat b { font-size: 28px; }
+.stat span { font-size: 9px; letter-spacing: 1px; }
       }
 
       nav a {
@@ -849,6 +881,7 @@ footer .fgrid a:hover {
   tabsEl.innerHTML = Object.keys(data).map(nama =>
     `<button class="tab ${nama === aktif ? 'on' : ''}" data-nama="${nama}">${nama}</button>`
   ).join('');
+  gridEl.className = 'grid' + (aktif === 'Tech Stack' ? ' tg' : '');
 
   if (aktif === 'Tech Stack') {
     gridEl.innerHTML = data[aktif].map(t =>
