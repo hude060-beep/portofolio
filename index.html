@@ -825,6 +825,7 @@ nav a { font-size: 12px; }
     <p id="md"></p>
     <h4 id="mh">Technologies Used</h4>
     <div id="mt"></div>
+    <a id="ml" href="#" target="_blank" rel="noopener" style="margin-top:18px">Buka Project</a>
   </div>
       </div>
   <script>
@@ -879,7 +880,8 @@ nav a { font-size: 12px; }
 
     const data = {
   'Projects': [
-  ['Website Portofolio', 'Portofolio pribadi dengan loading, animasi bintang, dan kartu ID 3D.', ['HTML', 'CSS', 'JavaScript', 'Three.js']]
+  ['Website Portofolio', 'Portofolio pribadi dengan loading, animasi bintang, dan kartu ID 3D.', ['HTML', 'CSS', 'JavaScript', 'Three.js']],
+  ['To-do List', 'Aplikasi daftar tugas: tambah, centang, dan hapus. Data tersimpan di browser.', ['HTML', 'CSS', 'JavaScript'], 'todo.html']
 ],
 'Certificates': [],
 'Achievements': [],
@@ -1016,6 +1018,13 @@ gridEl.addEventListener('click', e => {
 
 modal.addEventListener('click', e => {
   if (e.target === modal || e.target.closest('.tutup')) {
+   const ml = document.getElementById('ml');
+if (d[3]) {
+  ml.href = d[3];
+  ml.style.display = '';
+} else {
+  ml.style.display = 'none';
+}
     modal.classList.remove('buka');
   }
 });
