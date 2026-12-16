@@ -631,6 +631,19 @@ section {
     border-color: rgba(255, 255, 255, 0.1);
   }
 }
+  #snd {
+  border: none;
+  background: none;
+  color: #8a94b2;
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 999px;
+}
+
+#snd.on {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+}
     /* ===== Layar kecil (HP) - taruh paling bawah ===== */
     @media (max-width: 760px){
       #home {
@@ -682,6 +695,7 @@ nav a { font-size: 12px; }
     <a href="#about">About</a>
     <a href="#portfolio">Portfolio</a>
     <a href="#contact">Contact</a>
+    <button id="snd" aria-label="Sound">🔇</button>
   </nav>
 
   <section id="home">
@@ -1238,6 +1252,45 @@ tampilKomentar();
   }
   requestAnimationFrame(loop);
 })();
+  // ---- Tombol sound (ambient dari Web Audio) ----
+const snd = document.getElementById('snd');
+let ac, master, nyala = false;
+
+function buatSuara() {
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  master = ac.createGain();
+  master.gain.value = 0;
+  master.connect(ac.destination);
+
+  [110, 164.81, 220, 277.18].forEach((f, i) => {
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    o.type = 'sine';
+    o.frequency.value = f;
+    g.gain.value = 0.05;
+
+    const l = ac.createOscillator();
+    const lg = ac.createGain();
+    l.frequency.value = 0.08 + i * 0.03;
+    lg.gain.value = 0.03;
+    l.connect(lg);
+    lg.connect(g.gain);
+    l.start();
+
+    o.connect(g);
+    g.connect(master);
+    o.start();
+  });
+}
+
+snd.onclick = () => {
+  if (!ac) buatSuara();
+  if (ac.state === 'suspended') ac.resume();
+  nyala = !nyala;
+  master.gain.setTargetAtTime(nyala ? 0.6 : 0, ac.currentTime, 0.3);
+  snd.textContent = nyala ? '🔊' : '🔇';
+  snd.classList.toggle('on', nyala);
+};
     </script>
 </body>
 </html>
