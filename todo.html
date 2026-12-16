@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-do List</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+      background: #03050d;
+      color: #f2f5ff;
+      font-family: system-ui, sans-serif;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      background: linear-gradient(90deg, #2f6bff, #5bc0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    form {
+      display: flex;
+      gap: 8px;
+    }
+
+    #input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      font: inherit;
+    }
+
+    #tambah {
+      padding: 0 18px;
+      border: none;
+      border-radius: 10px;
+      background: #2f6bff;
+      color: white;
+      font-weight: 600;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    li span {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    li.selesai span {
+      text-decoration: line-through;
+      color: #8a94b2;
+    }
+
+    li input {
+      width: 20px;
+      height: 20px;
+    }
+
+    li button {
+      border: none;
+      background: none;
+      color: #ff6b6b;
+      font-size: 18px;
+    }
+
+    #info {
+      color: #8a94b2;
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>To-do List</h1>
+
+    <form id="form">
+      <input id="input" placeholder="Tugas baru..." maxlength="80">
+      <button id="tambah">Tambah</button>
+    </form>
+
+    <ul id="list"></ul>
+    <p id="info"></p>
+  </div>
+
+  <script>
+    const form = document.getElementById('form');
+    const input = document.getElementById('input');
+    const list = document.getElementById('list');
+    const info = document.getElementById('info');
+
+    // Data tugas disimpan di browser
+    let tugas = [];
+    try {
+      tugas = JSON.parse(localStorage.getItem('tugas') || '[]');
+    } catch (e) {}
+
+    function simpan() {
+      try {
+        localStorage.setItem('tugas', JSON.stringify(tugas));
+      } catch (e) {}
+    }
+
+    function tampil() {
+      list.innerHTML = '';
+
+      tugas.forEach((t, i) => {
+        const li = document.createElement('li');
+        if (t.selesai) li.classList.add('selesai');
+
+        const cek = document.createElement('input');
+        cek.type = 'checkbox';
+        cek.checked = t.selesai;
+        cek.onchange = () => {
+          t.selesai = cek.checked;
+          simpan();
+          tampil();
+        };
+
+        const teks = document.createElement('span');
+        teks.textContent = t.teks;
+
+        const hapus = document.createElement('button');
+        hapus.textContent = '✕';
+        hapus.onclick = () => {
+          tugas.splice(i, 1);
+          simpan();
+          tampil();
+        };
+
+        li.append(cek, teks, hapus);
+        list.appendChild(li);
+      });
+
+      const sisa = tugas.filter(t => !t.selesai).length;
+      info.textContent = tugas.length
+        ? sisa + ' tugas belum selesai'
+        : 'Belum ada tugas. Tambah satu di atas!';
+    }
+
+    form.onsubmit = e => {
+      e.preventDefault();
+      const v = input.value.trim();
+      if (!v) return;
+      tugas.push({ teks: v, selesai: false });
+      input.value = '';
+      simpan();
+      tampil();
+    };
+
+    tampil();
+  </script>
+</body>
+</html>
