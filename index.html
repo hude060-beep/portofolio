@@ -1013,18 +1013,20 @@ gridEl.addEventListener('click', e => {
   document.getElementById('md').textContent = d[1];
   document.getElementById('mh').style.display = tek.length ? '' : 'none';
   document.getElementById('mt').innerHTML = tek.map(x => `<span>${x}</span>`).join('');
+
+  const ml = document.getElementById('ml');
+  if (d[3]) {
+    ml.href = d[3];
+    ml.style.display = '';
+  } else {
+    ml.style.display = 'none';
+  }
+
   modal.classList.add('buka');
 });
 
 modal.addEventListener('click', e => {
   if (e.target === modal || e.target.closest('.tutup')) {
-   const ml = document.getElementById('ml');
-if (d[3]) {
-  ml.href = d[3];
-  ml.style.display = '';
-} else {
-  ml.style.display = 'none';
-}
     modal.classList.remove('buka');
   }
 });
