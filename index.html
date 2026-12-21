@@ -1068,6 +1068,7 @@ tampilKomentar();
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+  /*
 (function () {
   const box = document.getElementById('lan3d');
   if (typeof THREE === 'undefined' || !box) return;
@@ -1275,6 +1276,449 @@ const snd = document.getElementById('snd');
 let ac, master, nyala = false;
 
 function buatSuara() {
+*/
+(function () {
+  const box = document.getElementById('lan3d');
+  if (typeof THREE === 'undefined' || !box) return;
+
+  document.querySelector('.lan').style.display = 'none';
+  box.style.display = 'block';
+
+  // ---- Teks di kartu (ganti sesuai selera) ----
+  const NAMA = 'NURUL HUDA';
+  const TAG = 'JUNIOR';
+  const JUDUL = 'DEVELOPER';
+  const SUB = 'Web Developer Pemula';
+
+  // ---- Ukuran dunia ----
+  const W = 1.7, H = 2.65, PY = 3.9, G = 34;
+  const N = 9;
+  const PANJANG = 3.0;
+  const SEG = PANJANG / (N - 1);
+  const LINK = H / 2 + 0.12;
+  const LEBAR = 0.17;
+  const M = N + 1;
+
+  // ---- Renderer, scene, kamera ----
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  box.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.z = 10;
+  const halfH = Math.tan(20 * Math.PI / 180) * 10;
+  let halfW = halfH;
+
+  function ukur() {
+    const w = box.clientWidth, h = box.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    halfW = halfH * camera.aspect;
+  }
+  addEventListener('resize', ukur);
+  ukur();
+
+  // ---- Alat gambar canvas ----
+  function kotak(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  function teks(g, t, x, y, maxW, font, warna) {
+    g.font = font;
+    g.fillStyle = warna;
+    g.textAlign = 'left';
+    const w = g.measureText(t).width;
+    g.save();
+    g.translate(x, y);
+    if (w > maxW) g.scale(maxW / w, 1);
+    g.fillText(t, 0, 0);
+    g.restore();
+  }
+
+  const GELAP = '#0b0b0f', KREM = '#e8e2cf', ABU = '#8a94b2';
+  const FONT_TEBAL = '900 120px Impact, "Arial Black", sans-serif';
+
+  function bingkai(g) {
+    g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, 512, 800);
+    kotak(g, 0, 0, 512, 800, 40);
+    g.fillStyle = GELAP;
+    g.fill();
+    kotak(g, 14, 14, 484, 772, 28);
+    g.fillStyle = KREM;
+    g.fill();
+  }
+
+  function band(g) {
+    g.save();
+    kotak(g, 14, 14, 484, 772, 28);
+    g.clip();
+    g.fillStyle = GELAP;
+    g.fillRect(14, 640, 484, 160);
+    g.restore();
+    teks(g, 'PORTFOLIO', 46, 725, 420, '900 72px Impact, "Arial Black", sans-serif', KREM);
+    g.fillStyle = ABU;
+    g.font = '500 24px system-ui, sans-serif';
+    g.textAlign = 'left';
+    g.fillText(SUB, 46, 765);
+  }
+
+  function lubang(g) {
+    g.globalCompositeOperation = 'destination-out';
+    kotak(g, 196, 34, 120, 32, 16);
+    g.fill();
+    g.globalCompositeOperation = 'source-over';
+  }
+
+  // ---- Tekstur depan, belakang, dan tali ----
+  const cF = document.createElement('canvas');
+  const cB = document.createElement('canvas');
+  cF.width = cB.width = 512;
+  cF.height = cB.height = 800;
+  const tF = new THREE.CanvasTexture(cF);
+  const tB = new THREE.CanvasTexture(cB);
+  tF.anisotropy = tB.anisotropy = 4;
+  let foto = null;
+
+  function lukisDepan() {
+    const g = cF.getContext('2d');
+    bingkai(g);
+
+    kotak(g, 46, 98, 122, 40, 6);
+    g.fillStyle = GELAP;
+    g.fill();
+    g.fillStyle = KREM;
+    g.font = '700 22px system-ui, sans-serif';
+    g.textAlign = 'center';
+    g.fillText(TAG, 107, 126);
+
+    teks(g, JUDUL, 46, 232, 420, FONT_TEBAL, '#111');
+
+    g.save();
+    kotak(g, 46, 252, 420, 340, 14);
+    g.clip();
+    if (foto) {
+      const r = Math.max(420 / foto.width, 340 / foto.height);
+      const w = foto.width * r, h = foto.height * r;
+      g.drawImage(foto, 46 + (420 - w) / 2, 252 + (340 - h) * 0.25, w, h);
+    } else {
+      const gr = g.createLinearGradient(46, 252, 466, 592);
+      gr.addColorStop(0, '#2f6bff');
+      gr.addColorStop(1, '#0b1b52');
+      g.fillStyle = gr;
+      g.fillRect(46, 252, 420, 340);
+      g.fillStyle = '#fff';
+      g.font = '800 200px system-ui, sans-serif';
+      g.textAlign = 'center';
+      g.fillText(NAMA.charAt(0), 256, 470);
+    }
+    g.restore();
+
+    kotak(g, 64, 540, 260, 40, 4);
+    g.fillStyle = GELAP;
+    g.fill();
+    teks(g, NAMA, 76, 568, 236, '800 24px system-ui, sans-serif', KREM);
+
+    band(g);
+    lubang(g);
+    tF.needsUpdate = true;
+  }
+
+  function lukisBelakang() {
+    const g = cB.getContext('2d');
+    bingkai(g);
+
+    kotak(g, 46, 96, 420, 76, 8);
+    g.fillStyle = GELAP;
+    g.fill();
+    g.fillStyle = KREM;
+    g.font = '800 32px system-ui, sans-serif';
+    g.textAlign = 'center';
+    g.fillText('CONNECT ON SOSMED', 256, 145);
+
+    const baris = [
+      ['INSTAGRAM', '@hd.eng_'],
+      ['TIKTOK', '@hd.eng_'],
+      ['GITHUB', 'hude060-beep']
+    ];
+    baris.forEach((b, i) => {
+      const y = 205 + i * 130;
+      kotak(g, 46, y, 420, 105, 10);
+      g.fillStyle = GELAP;
+      g.fill();
+      g.fillStyle = ABU;
+      g.font = '600 22px system-ui, sans-serif';
+      g.textAlign = 'left';
+      g.fillText(b[0], 70, y + 38);
+      teks(g, b[1], 70, y + 80, 360, '700 36px system-ui, sans-serif', KREM);
+    });
+
+    band(g);
+    lubang(g);
+    tB.needsUpdate = true;
+  }
+
+  lukisDepan();
+  lukisBelakang();
+
+  const im = new Image();
+  im.onload = () => {
+    foto = im;
+    lukisDepan();
+  };
+  im.src = 'foto.jpg';
+
+  // tekstur tali hitam bertulisan nama
+  const cT = document.createElement('canvas');
+  cT.width = 64;
+  cT.height = 512;
+  (function () {
+    const g = cT.getContext('2d');
+    g.fillStyle = GELAP;
+    g.fillRect(0, 0, 64, 512);
+    g.fillStyle = 'rgba(255,255,255,0.25)';
+    g.fillRect(5, 0, 2, 512);
+    g.fillRect(57, 0, 2, 512);
+    g.fillStyle = '#fff';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = '700 24px system-ui, sans-serif';
+    [128, 384].forEach(y => {
+      g.save();
+      g.translate(32, y);
+      g.rotate(-Math.PI / 2);
+      g.fillText(NAMA, 0, 0);
+      g.restore();
+    });
+    g.strokeStyle = '#fff';
+    g.lineWidth = 3;
+    g.beginPath();
+    g.arc(32, 256, 13, 0, Math.PI * 2);
+    g.stroke();
+    g.font = '800 15px system-ui, sans-serif';
+    g.fillText(NAMA.charAt(0), 32, 257);
+  })();
+  const tT = new THREE.CanvasTexture(cT);
+  tT.wrapT = THREE.RepeatWrapping;
+  tT.repeat.set(1, PANJANG / 2.72);
+
+  // ---- Pita tali (mesh yang ikut melengkung) ----
+  const pos = new Float32Array(N * 2 * 3);
+  const uv = new Float32Array(N * 2 * 2);
+  const idx = [];
+  for (let i = 0; i < N; i++) {
+    const v = i / (N - 1);
+    uv[i * 4] = 0;
+    uv[i * 4 + 1] = v;
+    uv[i * 4 + 2] = 1;
+    uv[i * 4 + 3] = v;
+    if (i < N - 1) {
+      const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+      idx.push(a, b, c, b, d, c);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  const attrPos = new THREE.BufferAttribute(pos, 3);
+  geo.setAttribute('position', attrPos);
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  geo.setIndex(idx);
+  const pita = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tT, side: THREE.DoubleSide }));
+  pita.frustumCulled = false;
+  scene.add(pita);
+
+  // ---- Kartu + jepitan ----
+  const kartu = new THREE.Group();
+  scene.add(kartu);
+
+  const isi = new THREE.Group();
+  kartu.add(isi);
+
+  function sisi(depan) {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(W, H),
+      new THREE.MeshBasicMaterial({ map: depan ? tF : tB, transparent: true })
+    );
+    m.position.set(0, -H / 2 - 0.12, depan ? 0.02 : -0.02);
+    if (!depan) m.rotation.y = Math.PI;
+    isi.add(m);
+  }
+  sisi(true);
+  sisi(false);
+
+  const klip = new THREE.Mesh(
+    new THREE.BoxGeometry(0.36, 0.3, 0.07),
+    new THREE.MeshBasicMaterial({ color: 0xb8c2d8 })
+  );
+  klip.position.set(0, -0.06, 0);
+  isi.add(klip);
+
+  const cincin = new THREE.Mesh(
+    new THREE.TorusGeometry(0.1, 0.028, 8, 20),
+    new THREE.MeshBasicMaterial({ color: 0x9aa3bd })
+  );
+  cincin.position.set(0, 0.1, 0);
+  kartu.add(cincin);
+
+  // ---- Fisika tali (verlet) ----
+  const x = new Float64Array(M), y = new Float64Array(M);
+  const ox = new Float64Array(M), oy = new Float64Array(M);
+  const iw = new Float64Array(M);
+  const rest = new Float64Array(M - 1);
+  const a0 = 0.45;
+  for (let i = 0; i < M; i++) {
+    const d = i < N ? i * SEG : PANJANG + LINK;
+    x[i] = Math.sin(a0) * d;
+    y[i] = PY - Math.cos(a0) * d;
+    ox[i] = x[i];
+    oy[i] = y[i];
+    iw[i] = 1;
+  }
+  iw[0] = 0;
+  iw[N - 1] = 0.5;
+  for (let i = 0; i < N - 1; i++) rest[i] = SEG;
+  rest[N - 1] = LINK;
+
+  let drag = false, tx = 0, ty = 0, waktu = 0;
+
+  function langkah(dt) {
+    const g2 = G * dt * dt;
+    const angin = Math.sin(waktu * 0.8) * 0.4 * dt * dt;
+    iw[N] = drag ? 0 : 0.2;
+
+    for (let i = 1; i < M; i++) {
+      if (drag && i === N) continue;
+      const vx = (x[i] - ox[i]) * 0.995;
+      const vy = (y[i] - oy[i]) * 0.995;
+      ox[i] = x[i];
+      oy[i] = y[i];
+      x[i] += vx + angin;
+      y[i] += vy - g2;
+    }
+
+    if (drag) {
+      const bx = x[N], by = y[N];
+      x[N] += (tx - bx) * 0.4;
+      y[N] += (ty - by) * 0.4;
+      ox[N] = bx;
+      oy[N] = by;
+    }
+
+    for (let it = 0; it < 16; it++) {
+      for (let i = 0; i < M - 1; i++) {
+        const dx = x[i + 1] - x[i], dy = y[i + 1] - y[i];
+        const d = Math.hypot(dx, dy) || 1e-6;
+        const diff = (d - rest[i]) / d;
+        const w1 = iw[i], w2 = iw[i + 1], s = w1 + w2;
+        if (!s) continue;
+        x[i] += dx * diff * w1 / s;
+        y[i] += dy * diff * w1 / s;
+        x[i + 1] -= dx * diff * w2 / s;
+        y[i + 1] -= dy * diff * w2 / s;
+      }
+    }
+  }
+
+  function gambar() {
+    for (let i = 0; i < N; i++) {
+      const a = Math.max(i - 1, 0), b = Math.min(i + 1, N - 1);
+      let tdx = x[b] - x[a], tdy = y[b] - y[a];
+      const len = Math.hypot(tdx, tdy) || 1;
+      const nx = -tdy / len * LEBAR, ny = tdx / len * LEBAR;
+      const k = i * 6;
+      pos[k] = x[i] - nx;
+      pos[k + 1] = y[i] - ny;
+      pos[k + 2] = 0;
+      pos[k + 3] = x[i] + nx;
+      pos[k + 4] = y[i] + ny;
+      pos[k + 5] = 0;
+    }
+    attrPos.needsUpdate = true;
+
+    const dx = x[N] - x[N - 1], dy = y[N] - y[N - 1];
+    kartu.position.set(x[N - 1], y[N - 1], 0.05);
+    kartu.rotation.z = Math.atan2(dx, -dy);
+
+    const vxB = (x[N] - ox[N]) * 60;
+    isi.rotation.y = Math.sin(waktu * 0.9) * 0.22 + Math.max(-0.7, Math.min(0.7, vxB * 0.12));
+
+    renderer.render(scene, camera);
+  }
+
+  // ---- Tarik kartu pakai jari ----
+  function dunia(ev) {
+    const r = renderer.domElement.getBoundingClientRect();
+    return {
+      x: (((ev.clientX - r.left) / r.width) * 2 - 1) * halfW,
+      y: (-((ev.clientY - r.top) / r.height) * 2 + 1) * halfH
+    };
+  }
+
+  function atur(p) {
+    const dx = p.x, dy = p.y - PY;
+    const d = Math.hypot(dx, dy) || 1e-6;
+    const maks = PANJANG + LINK - 0.05;
+    const f = d > maks ? maks / d : 1;
+    tx = dx * f;
+    ty = PY + dy * f;
+  }
+
+  function lepas() {
+    if (!drag) return;
+    drag = false;
+    const lim = 0.2;
+    ox[N] = x[N] - Math.max(-lim, Math.min(lim, x[N] - ox[N]));
+    oy[N] = y[N] - Math.max(-lim, Math.min(lim, y[N] - oy[N]));
+  }
+
+  const cv = renderer.domElement;
+  cv.addEventListener('pointerdown', e => {
+    const p = dunia(e);
+    if (Math.hypot(p.x - x[N], p.y - y[N]) > 1.8) return;
+    drag = true;
+    atur(p);
+    cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (drag) atur(dunia(e));
+  });
+  ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, lepas));
+
+  let tampak = true;
+  new IntersectionObserver(l => { tampak = l[0].isIntersecting; }).observe(box);
+
+  let last = performance.now(), sisaWaktu = 0;
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!tampak) return;
+
+    sisaWaktu += dt;
+    let n = 0;
+    while (sisaWaktu >= 1 / 60 && n < 4) {
+      langkah(1 / 60);
+      waktu += 1 / 60;
+      sisaWaktu -= 1 / 60;
+      n++;
+    }
+    if (n === 4) sisaWaktu = 0;
+    gambar();
+  }
+  requestAnimationFrame(loop);
+})(); 
+// ---- Tombol sound (ambient dari Web Audio) ----
+const snd = document.getElementById('snd');
+let ac, master, nyala = false;
+
+function buatSuara() {
   ac = new (window.AudioContext || window.webkitAudioContext)();
   master = ac.createGain();
   master.gain.value = 0;
@@ -1309,6 +1753,6 @@ snd.onclick = () => {
   snd.textContent = nyala ? '🔊' : '🔇';
   snd.classList.toggle('on', nyala);
 };
-    </script>
+   </script>
 </body>
 </html>
