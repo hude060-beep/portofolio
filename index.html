@@ -651,13 +651,38 @@ section {
   background: rgba(255, 255, 255, 0.12);
   color: white;
 }
+  /* ===== Musik ===== */
+.musik {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+  align-items: center;
+  margin-top: 50px;
+  padding: 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.musik h3 {
+  font-size: 28px;
+  margin: 0 0 10px;
+}
+
+.musik iframe {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+}
     /* ===== Layar kecil (HP) - taruh paling bawah ===== */
     @media (max-width: 760px){
       #home {
         grid-template-columns: 1fr;
         padding-top: 100px;
       }
-
+.musik {
+  grid-template-columns: 1fr;
+}
       .about {
         grid-template-columns: 1fr;
       }
@@ -766,6 +791,17 @@ nav a { font-size: 12px; }
       <p>Membangun portofolio pertama dengan HTML, CSS, JavaScript, dan Three.js.</p>
     </div>
   </div>
+</div>
+  <div class="musik">
+  <div>
+    <h3>A little music.<br>A lot of ideas.</h3>
+    <p>Musik yang menemani proses saya mengubah ide jadi sesuatu yang nyata.</p>
+  </div>
+  <iframe
+    src="https://open.spotify.com/embed/playlist/3dWi6E1gRpXfrm08rlQIPM?theme=0"
+    height="352"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy"></iframe>
 </div>
   </section>
 
